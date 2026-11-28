@@ -94,8 +94,11 @@ validation errors additionally contain a per-field `errors` map:
 
 ## Design decisions
 
-- **Flat, single-feature structure** – entity, repository, service, one controller, DTO records,
-  one exception handler. No extra layers or mappers; the scope doesn't justify them.
+- **Three packages, no extra layers** – `api` (controller, request/response records, exception
+  handler), `service` (business rules and their exceptions), `domain` (entity, repository).
+  Dependencies point one way: `api → service → domain`. The service takes plain parameters rather
+  than the API records, so it doesn't depend on the web layer. No mappers or interfaces "for later";
+  the scope doesn't justify them.
 - **Email is immutable, enforced in three places:**
   1. `UserService.update` rejects a different email with **400** (an email equal to the stored one
      is accepted, so a client sending the whole object back still works). Silently ignoring the

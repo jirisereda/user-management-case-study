@@ -22,6 +22,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
+import cz.vig.usermanagement.domain.User;
+import cz.vig.usermanagement.domain.UserRepository;
+
 /**
  * End-to-end tests of the REST API against a real PostgreSQL (Testcontainers),
  * so validation, constraints and Flyway migrations are exercised together.

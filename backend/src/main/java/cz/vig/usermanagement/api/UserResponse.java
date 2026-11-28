@@ -1,4 +1,6 @@
-package cz.vig.usermanagement;
+package cz.vig.usermanagement.api;
+
+import cz.vig.usermanagement.domain.User;
 
 public record UserResponse(Long id, String name, String email, Long version) {
 

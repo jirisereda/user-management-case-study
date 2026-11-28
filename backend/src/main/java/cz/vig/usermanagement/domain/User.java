@@ -1,4 +1,4 @@
-package cz.vig.usermanagement;
+package cz.vig.usermanagement.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

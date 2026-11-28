@@ -1,4 +1,4 @@
-package cz.vig.usermanagement;
+package cz.vig.usermanagement.service;
 
 public class EmailChangeNotAllowedException extends RuntimeException {
 

@@ -1,4 +1,4 @@
-package cz.vig.usermanagement;
+package cz.vig.usermanagement.domain;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

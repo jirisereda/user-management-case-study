@@ -1,4 +1,4 @@
-package cz.vig.usermanagement;
+package cz.vig.usermanagement.api;
 
 import java.net.URI;
 import java.util.List;
@@ -21,6 +21,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import cz.vig.usermanagement.service.UserService;
 
 @RestController
 @RequestMapping("/api/users")
@@ -55,7 +57,7 @@ public class UserController {
     @ApiResponse(responseCode = "409", description = "A user with this email already exists", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @PostMapping
     public ResponseEntity<UserResponse> create(@Valid @RequestBody CreateUserRequest request) {
-        UserResponse created = UserResponse.from(service.create(request));
+        UserResponse created = UserResponse.from(service.create(request.name(), request.email()));
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}").buildAndExpand(created.id()).toUri();
         return ResponseEntity.created(location).body(created);
@@ -72,7 +74,7 @@ public class UserController {
     @ApiResponse(responseCode = "409", description = "Stale version, the user was modified by someone else", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @PutMapping("/{id}")
     public UserResponse update(@PathVariable Long id, @Valid @RequestBody UpdateUserRequest request) {
-        return UserResponse.from(service.update(id, request));
+        return UserResponse.from(service.update(id, request.name(), request.email(), request.version()));
     }
 
     @Operation(summary = "Delete a user")

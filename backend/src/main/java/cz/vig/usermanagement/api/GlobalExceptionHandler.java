@@ -1,4 +1,4 @@
-package cz.vig.usermanagement;
+package cz.vig.usermanagement.api;
 
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -16,6 +16,10 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+
+import cz.vig.usermanagement.service.DuplicateEmailException;
+import cz.vig.usermanagement.service.EmailChangeNotAllowedException;
+import cz.vig.usermanagement.service.UserNotFoundException;
 
 /**
  * Maps errors to RFC 9457 problem details. Extending {@link ResponseEntityExceptionHandler}
